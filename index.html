@@ -4,9 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nishant Modi</title>
-  <script>
-    (function(){var c=document.createElement('canvas');c.width=180;c.height=180;var x=c.getContext('2d');x.font='150px serif';x.fillText('⛰️',15,148);var u=c.toDataURL();['icon','apple-touch-icon'].forEach(function(r){var l=document.createElement('link');l.rel=r;l.href=u;document.head.appendChild(l);});})();
-  </script>
+  <link rel="icon" type="image/jpeg" href="assets/favicon.jpg" />
+  <link rel="apple-touch-icon" href="assets/favicon.jpg" />
   <style>
     :root[data-theme="light"] {
       --bg:        #f7f6f3;
@@ -107,6 +106,19 @@
     }
     .pill:hover { opacity: 0.7; }
 
+    .read-more-toggle {
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      color: var(--secondary);
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    .read-more-toggle:hover { color: var(--text); }
+    .bio-more { display: none; }
+    .bio-more.open { display: block; }
+
     a {
       color: var(--link);
       text-decoration: underline;
@@ -187,6 +199,17 @@
       font-size: 18px;
       flex-shrink: 0;
       line-height: 1;
+    }
+    .interest-label-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .interest-label-stack a {
+      font-size: 11px;
+      color: var(--secondary);
     }
 
     .shelf {
@@ -298,20 +321,33 @@
 
   <div class="bio">
     <p>
-      Management Engineering at UWaterloo, currently MTS, Applied AI at <a href="https://generalmagic.inc" class="pill" target="_blank" rel="noopener">General Magic (a16z)</a> and Research Engineer at <a href="https://www.linkedin.com/company/wat-ai/posts/?feedView=all" class="pill" target="_blank" rel="noopener">WAT.ai</a>.
-      Previously Data Science Intern at <a href="https://www.rbc.com" class="pill" target="_blank" rel="noopener">RBC</a> where I built MCP tools for fraud detection,
-      and as an Applied Research Engineer at <a href="https://aquashieldai.com" class="pill" target="_blank" rel="noopener">AquaShield AI (YC P26)</a>, where I worked on ML evals and synthetic data for water leak detection.
+      I study <a href="https://uwaterloo.ca/future-students/programs/management-engineering" target="_blank" rel="noopener">Management Engineering</a> at the University of Waterloo, and work on Applied AI as a Member of Technical Staff at <a href="https://generalmagic.inc" class="pill" target="_blank" rel="noopener">General Magic (a16z)</a>. I'm also a Research Engineer at <a href="https://www.linkedin.com/company/wat-ai/posts/?feedView=all" class="pill" target="_blank" rel="noopener">WAT.ai</a>.
+      <button type="button" class="read-more-toggle" id="bio-toggle" aria-expanded="false">Read more</button>
+    </p>
+    <p class="bio-more">
+      Previously, I was a Data Science Intern at <a href="https://www.rbc.com" class="pill" target="_blank" rel="noopener">RBC</a>, where I built MCP tools for fraud detection, and an Applied Research Engineer at <a href="https://aquashieldai.com" class="pill" target="_blank" rel="noopener">AquaShield AI (YC P26)</a>, where I built evals and synthetic data pipelines for water leak detection.
     </p>
     <p>
-      Exploring applied research, evals, and observability.
       You can reach me on <a href="https://x.com/nishantmodi3105" target="_blank" rel="noopener">X</a>,
       <a href="https://github.com/n26modi" target="_blank" rel="noopener">GitHub</a>,
       <a href="https://www.linkedin.com/in/n26modi" target="_blank" rel="noopener">LinkedIn</a>,
       or <a href="mailto:n26modi@uwaterloo.ca">email</a>.
     </p>
   </div>
+  <script>
+    (function () {
+      var btn = document.getElementById('bio-toggle');
+      var parts = document.querySelectorAll('.bio-more');
+      btn.addEventListener('click', function () {
+        var open = !parts[0].classList.contains('open');
+        parts.forEach(function (el) { el.classList.toggle('open', open); });
+        btn.textContent = open ? 'Read less' : 'Read more';
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    })();
+  </script>
 
-  <p class="section-label">Me</p>
+  <p class="section-label">Favourites</p>
   <div class="interests">
 
     <div class="interest-row">
@@ -328,22 +364,27 @@
         <div class="shelf-sq" data-title="AAU · Made Hoops">
           <img src="assets/bball-2.jpg" alt="AAU" />
         </div>
-        <div class="shelf-sq" data-title="Rick Pitino 🐐">
-          <img src="assets/bball-3.png" alt="Rick Pitino" />
+        <div class="shelf-sq" data-title="$ Tournament Winners · $1000">
+          <img src="assets/bball-3.jpg" alt="Tournament winners" />
         </div>
       </div>
     </div>
 
     <div class="interest-row">
-      <span class="interest-label">📺</span>
+      <div class="interest-label-stack">
+        <span class="interest-label">📺</span>
+        <a href="https://letterboxd.com/nishantm2x/" target="_blank" rel="noopener">letterboxd</a>
+      </div>
       <div class="shelf">
+        <div class="shelf-sq" data-title="The Prestige · 2006">
+          <img src="https://image.tmdb.org/t/p/w500/Ag2B2KHKQPukjH7WutmgnnSNurZ.jpg" alt="The Prestige" />
+        </div>
+        <div class="shelf-sq" data-title="Good Will Hunting · 1997">
+          <img src="https://image.tmdb.org/t/p/w500/z2FnLKpFi1HPO7BEJxdkv6hpJSU.jpg" alt="Good Will Hunting" />
+        </div>
         <div class="shelf-sq" data-title="Hunter x Hunter">
           <img src="assets/movie-1.avif" alt="Hunter x Hunter" />
         </div>
-        <div class="shelf-sq" data-title="Inception · 2010">
-          <img src="https://image.tmdb.org/t/p/w500/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg" alt="Inception" />
-        </div>
-        <div class="shelf-sq" id="avengers-sq" data-title="The Avengers · 2012"></div>
       </div>
     </div>
 
@@ -402,31 +443,6 @@
   }
 
   loadAlbums();
-
-  async function loadAvengers() {
-    const sq = document.getElementById('avengers-sq');
-    const candidates = [
-      'https://image.tmdb.org/t/p/w500/RYMX2wcKCBAr24UyPD7xwmjaTn.jpg',
-      'https://image.tmdb.org/t/p/w500/cezWGskPY5x7GaglTTRN4Fugfb8.jpg',
-      'https://image.tmdb.org/t/p/w500/9BBTo7wxHsm8MuKgR5lJK7vHrEo.jpg',
-      'https://upload.wikimedia.org/wikipedia/en/8/8a/Avengers_Film_Poster.jpg',
-    ];
-    for (const url of candidates) {
-      const img = await new Promise(resolve => {
-        const el = new Image();
-        el.onload  = () => resolve(el);
-        el.onerror = () => resolve(null);
-        el.src = url;
-      });
-      if (img) {
-        img.alt = 'The Avengers';
-        img.style.cssText = 'width:100%;height:100%;object-fit:cover;border-radius:4px;';
-        sq.appendChild(img);
-        return;
-      }
-    }
-  }
-  loadAvengers();
 </script>
 
 <script>
