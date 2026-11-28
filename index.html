@@ -4,13 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nishant Modi</title>
-  <script>
-    (function(){
-      var saved = localStorage.getItem('theme');
-      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
-    })();
-  </script>
   <link rel="icon" type="image/jpeg" href="assets/favicon.jpg?v=8" />
   <link rel="apple-touch-icon" href="assets/favicon.jpg?v=8" />
   <style>
@@ -83,6 +76,18 @@
       transition: background 0.2s;
     }
     .toggle:hover { background: var(--border); }
+
+    .click-here-hint {
+      position: fixed;
+      top: 25px;
+      right: 75px;
+      width: 95px;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0.55;
+      mix-blend-mode: multiply;
+    }
+    [data-theme="dark"] .click-here-hint { display: none; }
 
     /* header */
     .name {
@@ -302,10 +307,9 @@
 <button class="toggle" onclick="
   const t = document.documentElement;
   t.dataset.theme = t.dataset.theme === 'dark' ? 'light' : 'dark';
-  localStorage.setItem('theme', t.dataset.theme);
   this.textContent = t.dataset.theme === 'dark' ? '☀ light' : '● dark';
-"></button>
-<script>document.querySelector(".toggle").textContent=document.documentElement.dataset.theme==="dark"?"☀ light":"● dark";</script>
+">● dark</button>
+<img class="click-here-hint" src="assets/click-here.png" alt="" />
 
 <div class="wrap">
 
