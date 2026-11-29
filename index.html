@@ -84,21 +84,6 @@
     }
     .toggle:hover { background: var(--border); }
 
-    .click-here-hint {
-      position: fixed;
-      top: 25px;
-      right: 75px;
-      width: 95px;
-      pointer-events: none;
-      z-index: 2;
-      opacity: 0.55;
-      mix-blend-mode: multiply;
-    }
-    [data-theme="dark"] .click-here-hint { display: none; }
-    @media (max-width: 700px) {
-      .click-here-hint { display: none; }
-    }
-
     /* header */
     .name {
       font-size: 15px;
@@ -321,8 +306,6 @@
   this.textContent = t.dataset.theme === 'dark' ? '☀ light' : '● dark';
 "></button>
 <script>document.querySelector(".toggle").textContent=document.documentElement.dataset.theme==="dark"?"☀ light":"● dark";</script>
-<img class="click-here-hint" src="assets/click-here.png" alt="" />
-
 <div class="wrap">
 
   <div class="name-row">
