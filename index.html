@@ -88,6 +88,16 @@
       mix-blend-mode: multiply;
     }
     [data-theme="dark"] .click-here-hint { display: none; }
+    @media (max-width: 700px) {
+      .click-here-hint {
+        top: auto;
+        right: auto;
+        bottom: 16px;
+        left: 16px;
+        width: 70px;
+        opacity: 0.5;
+      }
+    }
 
     /* header */
     .name {
