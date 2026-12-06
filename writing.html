@@ -6,7 +6,7 @@
   <title>Writing - Nishant Modi</title>
   <script>
     (function(){
-      var saved = localStorage.getItem('theme');
+      var saved = sessionStorage.getItem('theme');
       document.documentElement.dataset.theme = saved || 'dark';
     })();
   </script>
@@ -147,7 +147,7 @@
 <button class="toggle" onclick="
   const t = document.documentElement;
   t.dataset.theme = t.dataset.theme === 'dark' ? 'light' : 'dark';
-  localStorage.setItem('theme', t.dataset.theme);
+  sessionStorage.setItem('theme', t.dataset.theme);
   this.textContent = t.dataset.theme === 'dark' ? '☀ light' : '● dark';
 "></button>
 <script>document.querySelector(".toggle").textContent=document.documentElement.dataset.theme==="dark"?"☀ light":"● dark";</script>
