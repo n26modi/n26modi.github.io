@@ -10,9 +10,8 @@
       document.documentElement.dataset.theme = saved || 'dark';
     })();
   </script>
-  <script>
-    (function(){var c=document.createElement('canvas');c.width=180;c.height=180;var x=c.getContext('2d');x.font='150px serif';x.fillText('⛰️',15,148);var u=c.toDataURL();['icon','apple-touch-icon'].forEach(function(r){var l=document.createElement('link');l.rel=r;l.href=u;document.head.appendChild(l);});})();
-  </script>
+  <link rel="icon" type="image/jpeg" href="../assets/favicon.jpg?v=8" />
+  <link rel="apple-touch-icon" href="../assets/favicon.jpg?v=8" />
   <style>
     :root[data-theme="light"] {
       --bg:        #f7f6f3;
@@ -145,6 +144,13 @@
     .post-meta a { color: var(--secondary); }
     .post-meta a:hover { color: var(--text); }
 
+    .post-cover {
+      display: block;
+      width: 100%;
+      border-radius: 6px;
+      margin-bottom: 28px;
+    }
+
     .post-body p {
       margin-bottom: 20px;
     }
@@ -244,6 +250,8 @@
   <h1 class="post-title">Close your loops</h1>
   <p class="post-subtitle">prioritizing presence allows you to stay ambitious and become a high-achiever.</p>
   <p class="post-meta">Nishant Modi &middot; Aug 2026 &middot; 2 min read &middot; <a href="https://x.com/moneymodii/status/2092327240977563822?s=20" target="_blank" rel="noopener">X</a></p>
+
+  <img class="post-cover" src="../assets/loops.jpg" alt="Hand-drawn loop from start to finish around a task to do" />
 
   <hr style="border: none; border-top: 1px solid var(--border); margin: 24px 0 36px;" />
 
