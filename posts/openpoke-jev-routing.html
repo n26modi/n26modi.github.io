@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>System 1 retrieval for OpenPoke - Nishant Modi</title>
+  <script>
+    (function(){
+      var saved = sessionStorage.getItem('theme');
+      document.documentElement.dataset.theme = saved || 'dark';
+    })();
+  </script>
+  <link rel="icon" type="image/jpeg" href="../assets/favicon.jpg?v=8" />
+  <link rel="apple-touch-icon" href="../assets/favicon.jpg?v=8" />
+  <style>
+    :root[data-theme="light"] {
+      --bg:        #f7f6f3;
+      --text:      #111111;
+      --secondary: #888888;
+      --border:    #e0ddd8;
+      --pill-bg:   #e8e5e0;
+      --pill-text: #333333;
+      --link:      #111111;
+      --code-bg:   #eceae6;
+    }
+    :root[data-theme="dark"] {
+      --bg:        #0f0f0f;
+      --text:      #e8e3da;
+      --secondary: #666666;
+      --border:    #222222;
+      --pill-bg:   #1e1e1e;
+      --pill-text: #c0bbb2;
+      --link:      #e8e3da;
+      --code-bg:   #1a1a1a;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body, h1, h2, h3, p, ol, ul { margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    #peaks-bg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.12;
+      transition: opacity 0.2s;
+      -webkit-transform: translateZ(0);
+      transform: translateZ(0);
+      will-change: transform;
+    }
+    :root[data-theme="dark"] #peaks-bg { opacity: 0.22; }
+
+    .toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: var(--pill-bg);
+      color: var(--secondary);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-family: system-ui, -apple-system, sans-serif;
+      cursor: pointer;
+      transition: background 0.2s;
+      z-index: 2;
+    }
+    .toggle:hover { background: var(--border); }
+
+    .wrap { position: relative; z-index: 1; }
+
+    .wrap {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 52px 24px 80px;
+    }
+
+    .breadcrumb {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 40px;
+    }
+    .breadcrumb a {
+      color: var(--text);
+      text-decoration: none;
+    }
+    .breadcrumb a:hover { opacity: 0.6; }
+    .breadcrumb-sep {
+      color: var(--secondary);
+      font-weight: 400;
+      margin: 0 4px;
+    }
+    .breadcrumb-current {
+      color: var(--secondary);
+      font-weight: 400;
+    }
+
+    .site-footer {
+      margin-top: 56px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .site-footer a {
+      color: var(--secondary);
+      text-decoration: none;
+      margin-right: 16px;
+    }
+    .site-footer a:hover { color: var(--text); }
+
+    .post-title {
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .post-subtitle {
+      font-size: 15px;
+      color: var(--secondary);
+      margin-bottom: 10px;
+    }
+
+    .post-meta {
+      font-size: 13px;
+      color: var(--secondary);
+      margin-bottom: 40px;
+    }
+
+    .post-cover {
+      display: block;
+      width: 100%;
+      border-radius: 6px;
+      margin-bottom: 28px;
+    }
+
+    .post-body p {
+      margin-bottom: 20px;
+    }
+
+    .post-body em {
+      color: var(--secondary);
+      font-style: italic;
+    }
+
+    .post-body h2 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-top: 44px;
+      margin-bottom: 14px;
+      letter-spacing: -0.01em;
+    }
+
+    .post-body h3 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--secondary);
+      margin-top: 28px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .post-body hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 36px 0;
+    }
+
+    .post-body a {
+      color: var(--link);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .post-body a:hover { opacity: 0.6; }
+
+    .post-body strong { font-weight: 600; }
+
+    .post-body ul, .post-body ol {
+      padding-left: 20px;
+      margin-bottom: 20px;
+    }
+    .post-body li { margin-bottom: 6px; }
+
+    .post-body code {
+      font-family: ui-monospace, 'SF Mono', monospace;
+      font-size: 13px;
+      background: var(--code-bg);
+      padding: 2px 5px;
+      border-radius: 3px;
+    }
+
+    .post-body pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 16px 18px;
+      overflow-x: auto;
+      margin-bottom: 20px;
+    }
+    .post-body pre code {
+      background: none;
+      padding: 0;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .post-body table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-bottom: 20px;
+      overflow-x: auto;
+      display: block;
+    }
+    .post-body th, .post-body td {
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      text-align: left;
+    }
+    .post-body th {
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    .post-body img {
+      width: 100%;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      margin: 8px 0 20px;
+      display: block;
+    }
+
+    .img-caption {
+      font-size: 12px;
+      color: var(--secondary);
+      margin-top: -14px;
+      margin-bottom: 24px;
+    }
+
+    .toc {
+      position: fixed;
+      top: 52px;
+      left: max(24px, calc(50% - 320px - 200px));
+      width: 160px;
+      z-index: 1;
+      display: none;
+    }
+    @media (min-width: 1100px) { .toc { display: block; } }
+
+    .toc-label {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .toc-list li { margin-bottom: 10px; }
+
+    .toc-list a {
+      font-size: 13px;
+      color: var(--secondary);
+      text-decoration: none;
+      line-height: 1.4;
+      display: block;
+      transition: color 0.15s;
+    }
+    .toc-list a:hover { color: var(--text); }
+    .toc-list a.active { color: var(--text); }
+  </style>
+</head>
+<body>
+
+<img id="peaks-bg" src="../assets/peaks-bg.png" alt="">
+
+<nav class="toc">
+  <div class="toc-label">contents</div>
+  <ul class="toc-list">
+    <li><a href="#key-finding">key finding</a></li>
+    <li><a href="#the-problem">why the roster blows up</a></li>
+    <li><a href="#four-fixes">why the obvious fixes break</a></li>
+    <li><a href="#system-1-and-2">system 1 and system 2</a></li>
+    <li><a href="#the-pipeline">the pipeline</a></li>
+    <li><a href="#the-eval">the eval</a></li>
+    <li><a href="#results">results</a></li>
+    <li><a href="#caveats">caveats</a></li>
+    <li><a href="#whats-next">what's next</a></li>
+    <li><a href="#stack">stack</a></li>
+  </ul>
+</nav>
+
+<button class="toggle" onclick="
+  const t = document.documentElement;
+  t.dataset.theme = t.dataset.theme === 'dark' ? 'light' : 'dark';
+  sessionStorage.setItem('theme', t.dataset.theme);
+  this.textContent = t.dataset.theme === 'dark' ? '☀ light' : '● dark';
+"></button>
+<script>document.querySelector(".toggle").textContent=document.documentElement.dataset.theme==="dark"?"☀ light":"● dark";</script>
+
+<div class="wrap">
+  <p class="breadcrumb">
+    <a href="../index.html">Nishant Modi</a><span class="breadcrumb-sep">/</span><a href="../research.html">research</a><span class="breadcrumb-sep">/</span><span class="breadcrumb-current">system 1 retrieval</span>
+  </p>
+
+  <h1 class="post-title">System 1 retrieval for OpenPoke</h1>
+  <p class="post-subtitle">Jev-powered retrieval cuts the search space to 5x fewer agents per turn</p>
+  <p class="post-meta">Nishant Modi &middot; Oct 2026 &middot; 8 min read</p>
+
+  <img class="post-cover" src="../assets/openpoke-cover.png" alt="Pipeline diagram: a message goes through a Jev router and Jev retrieval, which narrows 25 agents to about 5 before Sonnet picks one. Small talk skips straight to chat." />
+
+  <hr style="border: none; border-top: 1px solid var(--border); margin: 24px 0 36px;" />
+
+  <div class="post-body">
+
+    <h2 id="key-finding">Key finding</h2>
+
+    <p>OpenPoke's main agent sees every execution agent that has ever existed, on every single message. Most of the decision it's making there is basically classification (which agent is this message about?), so I put a fast classifier in front of the LLM to do it.</p>
+
+    <p>Using TypeSafe's Jev for routing and reranking, the pipeline cut the agents shown per turn from 25 to 4.6 (5.4x fewer), while still surfacing the right agent in 8 of 9 follow-up cases. It also catches small talk and skips retrieval entirely, which baseline OpenPoke can't do.</p>
+
+    <hr />
+
+    <h2 id="the-problem">Why the roster blows up</h2>
+
+    <p>Imagine you've used OpenPoke for two weeks. You've asked it to email Alice, negotiate a job offer, find dinner in Tokyo, and book a dentist appointment. Each of those became its own execution agent, and each one sticks around forever.</p>
+
+    <p>OpenPoke is an open-source version of Poke, the iMessage assistant from Interaction Co. One Interaction Agent (IA) talks to you and hands work off to execution agents like "Email to Alice" or "Tokyo Restaurant Search". Every time you send a message, the IA loads every agent and passes the full list into Claude Sonnet's context before deciding what to do. That's three agents on day one, and hundreds a few weeks in. The OpenPoke team calls this "Execution Agent Overload", and flagged it as their biggest unsolved problem.</p>
+
+    <p>It all comes from one function in <code>server/agents/interaction_agent/agent.py</code>:</p>
+
+<pre><code>def _render_active_agents() -&gt; str:
+    roster = get_agent_roster()
+    roster.load()
+    agents = roster.get_agents()
+
+    if not agents:
+        return "None"
+
+    rendered: List[str] = []
+    for agent_name in agents:
+        name = escape(agent_name or "agent", quote=True)
+        rendered.append(f'&lt;agent name="{name}" /&gt;')
+
+    return "\n".join(rendered)</code></pre>
+
+    <p>No filtering, ranking, or descriptions. Just every agent name that ever existed. This causes a few problems:</p>
+
+    <ul>
+      <li>Token cost grows with every agent, on every turn. A complex request already triggers 10-15 LLM calls, so this adds up fast.</li>
+      <li>The IA has to pick from a long list of similar names. I'd expect this to hurt its choices, but I didn't measure that here (see caveats).</li>
+      <li>When the IA can't find an existing agent, it spawns a new one. You end up with "Email to Alice", "Alice Chen email" and "Follow-up with Alice", which makes the list even longer.</li>
+      <li>Even "hey, morning" pays for the whole list.</li>
+    </ul>
+
+    <hr />
+
+    <h2 id="four-fixes">Why the obvious fixes break</h2>
+
+    <p>The OpenPoke team suggested four fixes. Each one breaks somewhere.</p>
+
+    <ul>
+      <li><strong>Semantic search</strong> - Top-K is a fixed cutoff. A vague message gets five weak matches when zero is right, and the correct agent sitting at rank seven gets cut.</li>
+      <li><strong>Archiving old agents</strong> - Simple, but you lose "remember the Tokyo trip from three months ago", which is what makes the assistant feel smart.</li>
+      <li><strong>Clustering</strong> - Clusters are fixed and messages aren't, so anything new doesn't fit anywhere.</li>
+      <li><strong>Hot cache (last N used)</strong> - Works for follow-ups, fails for anything older than a week. In my eval, it did worse than doing nothing.</li>
+    </ul>
+
+    <p>So I combined them, and used a cheap classifier to make the calls in between.</p>
+
+    <hr />
+
+    <h2 id="system-1-and-2">System 1 and System 2</h2>
+
+    <p>Daniel Kahneman split thinking into two modes. System 1 is fast and pattern-based. System 2 is slow and deliberate. Most agent pipelines use one expensive LLM for everything, even for decisions that are basically classification. Picking which agent a message is about is pattern-matching. Sending it to Sonnet costs time and money, and the extra noise can make the one decision that does need reasoning worse.</p>
+
+    <p>That's where Jev comes in. Jev is a classification model from TypeSafe AI. You give it a state (a single string) and a set of typed questions, and it returns calibrated answers. It has three question types:</p>
+
+    <ul>
+      <li><strong>Choice</strong> - pick one of N labels</li>
+      <li><strong>Score</strong> - rate against ordered levels</li>
+      <li><strong>Noul</strong> - yes/no, with a probability you can threshold</li>
+    </ul>
+
+    <p>TypeSafe quotes 70-500ms per call and $0.042 per million input tokens. Batching questions into one request is about 12x cheaper than sending them one by one, so every stage below batches as much as it can.</p>
+
+    <p>General Magic made a similar argument in their post on insurance-specific AI: routing, reranking and answer validation are all classification problems. If a step can be framed as "given this state, pick, rank, or verify", you probably don't need an LLM for it.</p>
+
+    <hr />
+
+    <h2 id="the-pipeline">The pipeline</h2>
+
+    <p>Every message goes through four stages, plus a fifth that only runs when the IA tries to create a new agent.</p>
+
+    <p>First, one prerequisite. Baseline OpenPoke only stores agent names, which gives retrieval almost nothing to match against. So this fork has Claude Haiku write a one-line description for each agent when it's created, and caches it.</p>
+
+    <ol>
+      <li><strong>Router.</strong> One Jev call with two Choice questions: intent (follow_up, new_task, or chat) and domain (email, scheduling, research, draft, or other). If it's chat, the IA gets no agents at all, since small talk doesn't need them. The domain label is computed but not used yet. I wired it in for filtering later.</li>
+      <li><strong>Recall, then rerank.</strong> Embed the message with OpenAI's text-embedding-3-small and take the top 20 agents by cosine similarity. Then one batched Jev call asks 20 Noul questions, one per agent: would this agent be a sensible choice for the message? Anything under 0.5 gets dropped, and the rest are sorted and cut to the top 8.</li>
+      <li><strong>Filtered roster.</strong> Plain code, no API calls. Merge the 5 most recently used agents (the hot cache) with the top 8 from the rerank, remove duplicates, and cap it at 10. Each agent is shown with its description, not just its name. If nothing makes it through, it falls back to the full list so the IA isn't left with nothing.</li>
+      <li><strong>Interaction Agent.</strong> The same OpenPoke IA running on Sonnet. The only difference is that it now sees a handful of described agents instead of all of them.</li>
+      <li><strong>Spawn verifier</strong> (new agents only). Before a new agent is saved, one Jev call checks it against the hot cache and the top semantic matches: would this duplicate an existing agent? If the best match is above 0.75, the task goes to the existing agent instead. This stops the list from growing in the first place, instead of filtering around it later.</li>
+    </ol>
+
+    <hr />
+
+    <h2 id="the-eval">The eval</h2>
+
+    <p>I wrote a 13-case benchmark across six categories. Each one tests a different part of the pipeline:</p>
+
+    <ul>
+      <li><strong>Clean follow-ups</strong> (3) - obvious keyword overlap</li>
+      <li><strong>Semantic follow-ups</strong> (3) - little keyword overlap, so it needs real embeddings</li>
+      <li><strong>Disambiguation</strong> (2) - more than one agent looks like a match</li>
+      <li><strong>Stale</strong> (1) - the right agent hasn't been used in a while, so recency misses it</li>
+      <li><strong>Spawn</strong> (2) - nothing in the roster should match</li>
+      <li><strong>Chat</strong> (2) - small talk, no retrieval needed</li>
+    </ul>
+
+    <p>Every case starts with the same list of about 25 agents. I compared three setups:</p>
+
+    <ul>
+      <li><strong>Baseline</strong> - OpenPoke today: every agent, names only</li>
+      <li><strong>Hot cache only</strong> - the last 5 agents used, no retrieval</li>
+      <li><strong>Full hybrid</strong> - router, recall and Jev rerank</li>
+    </ul>
+
+    <p>Scoring is deterministic, with no LLM involved. For each case, I build the exact <code>&lt;active_agents&gt;</code> block the IA would see, and check it:</p>
+
+    <ul>
+      <li><strong>Pick cases</strong> (the 9 follow-up, disambiguation and stale cases) pass if the right agent is in the list.</li>
+      <li><strong>Spawn cases</strong> pass if 10 or fewer agents are shown.</li>
+      <li><strong>Chat cases</strong> pass if the router flagged the message as chat.</li>
+    </ul>
+
+    <p>To be clear, this measures retrieval, not routing. Sonnet never actually runs in the eval. It tells you whether the right agent made it into the list, not whether the IA would pick it.</p>
+
+    <hr />
+
+    <h2 id="results">Results</h2>
+
+    <table>
+      <thead>
+        <tr><th></th><th>Baseline</th><th>Hot cache only</th><th>Full hybrid</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Right agent shown (9 pick cases)</td><td>9/9</td><td>3/9</td><td>8/9</td></tr>
+        <tr><td>Spawn cases (2)</td><td>0/2</td><td>2/2</td><td>2/2</td></tr>
+        <tr><td>Chat cases (2)</td><td>0/2</td><td>2/2</td><td>2/2</td></tr>
+        <tr><td>Avg. agents shown per turn</td><td>25.1</td><td>4.2</td><td>4.6</td></tr>
+      </tbody>
+    </table>
+
+    <img src="https://raw.githubusercontent.com/n26modi/openpoke-jev-routing/main/blog/charts/chart_visible.png" alt="Average agents visible to the Interaction Agent per turn: baseline 25.1, full hybrid 4.6, hot cache only 4.2" />
+    <p class="img-caption">Average agents visible to the IA per turn (lower is better).</p>
+
+    <p><strong>The hybrid keeps almost everything while showing 5x fewer agents.</strong> It surfaced the right agent in 8 of 9 pick cases (89% recall), showing 4.6 agents instead of 25. Baseline gets 9 of 9, but only because it shows everything.</p>
+
+    <p><strong>Hot cache alone loses too much.</strong> It only got 3 of 9. Without retrieval, it misses anything that isn't recent or doesn't share keywords. Showing fewer agents doesn't help if the right one isn't there.</p>
+
+    <p><strong>Only the router catches small talk.</strong> Both chat cases skipped retrieval completely, which nothing else in the pipeline can do.</p>
+
+    <p>Two things I wish I knew before starting:</p>
+
+    <ul>
+      <li><strong>Agent names aren't enough to retrieve on.</strong> "Email to Alice" doesn't tell an embedding model that the thread is about the Q3 launch. The one-line descriptions ended up being a prerequisite for the whole pipeline, not a nice-to-have.</li>
+      <li><strong>How you score changes the story.</strong> My first version added all 13 cases into one number: 69% for baseline and 92% for the hybrid. It looked great, but it overstated things. Baseline can't pass spawn or chat cases by design (it always shows 25 agents and has no router), and the hybrid passes spawn cases automatically because it never shows more than 10. Splitting results by case type is the honest version.</li>
+    </ul>
+
+    <hr />
+
+    <h2 id="caveats">Caveats</h2>
+
+    <ol>
+      <li><strong>Retrieval only.</strong> Sonnet never runs in the eval, so I haven't shown that a shorter list actually improves the IA's choices. That's the main claim this project needs, and it's the next experiment.</li>
+      <li><strong>Small benchmark.</strong> 13 cases and about 25 agents. The real problem shows up at hundreds or thousands of agents, and I didn't test that.</li>
+      <li><strong>Spawn cases are weak.</strong> Any setup that shows 10 or fewer agents passes, so they don't test whether the spawn verifier actually catches duplicates.</li>
+      <li><strong>Latency isn't profiled.</strong> TypeSafe quotes 70-500ms per Jev call, but my eval measured about 8 seconds per turn end to end for the hybrid. Most of that is probably cold embedding and API calls, since every case starts from a fresh roster, but I didn't break it down.</li>
+      <li><strong>Single-turn only.</strong> When a message is genuinely ambiguous, the right move is asking a clarifying question. I didn't build or test that.</li>
+    </ol>
+
+    <hr />
+
+    <h2 id="whats-next">What's next</h2>
+
+    <p>A few directions I'd explore next:</p>
+
+    <ul>
+      <li><strong>Put Sonnet in the loop.</strong> Run the IA on the full list vs the filtered one and score which agent it actually picks. That's the experiment that tests the main claim.</li>
+      <li><strong>Scale the roster</strong> to 50, 100, 500 and 1,000 agents, and chart how each setup degrades.</li>
+      <li><strong>A real spawn eval.</strong> Seed near-duplicate requests and check whether the verifier redirects them.</li>
+      <li><strong>Multi-turn cases</strong> for clarifying questions, and run the eval in CI so threshold changes can't silently break things.</li>
+    </ul>
+
+    <hr />
+
+    <h2 id="stack">Stack</h2>
+
+    <p>Python, FastAPI, TypeSafe Jev, OpenAI embeddings (text-embedding-3-small), Claude Sonnet 4 and Claude Haiku 4.5 via OpenRouter, Next.js.</p>
+
+    <p>Code: <a href="https://github.com/n26modi/openpoke-jev-routing" target="_blank" rel="noopener">github.com/n26modi/openpoke-jev-routing</a></p>
+
+  </div>
+
+  <footer class="site-footer">
+    <a href="mailto:n26modi@uwaterloo.ca">Email</a>
+    <a href="https://www.linkedin.com/in/n26modi" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/n26modi" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://x.com/moneymodii" target="_blank" rel="noopener">X</a>
+  </footer>
+
+</div>
+
+<script>
+(function() {
+  const links = document.querySelectorAll('.toc-list a');
+  const headings = Array.from(links).map(a => document.querySelector(a.getAttribute('href')));
+  function onScroll() {
+    let active = 0;
+    headings.forEach((h, i) => { if (h && h.getBoundingClientRect().top <= 120) active = i; });
+    links.forEach((a, i) => a.classList.toggle('active', i === active));
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+
+</body>
+</html>
