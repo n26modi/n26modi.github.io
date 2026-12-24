@@ -88,14 +88,39 @@
       padding: 52px 24px 80px;
     }
 
-    .back {
-      display: inline-block;
-      font-size: 13px;
-      color: var(--secondary);
-      text-decoration: none;
+    .breadcrumb {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
       margin-bottom: 40px;
     }
-    .back:hover { color: var(--text); }
+    .breadcrumb a {
+      color: var(--text);
+      text-decoration: none;
+    }
+    .breadcrumb a:hover { opacity: 0.6; }
+    .breadcrumb-sep {
+      color: var(--secondary);
+      font-weight: 400;
+      margin: 0 4px;
+    }
+    .breadcrumb-current {
+      color: var(--secondary);
+      font-weight: 400;
+    }
+
+    .site-footer {
+      margin-top: 56px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .site-footer a {
+      color: var(--secondary);
+      text-decoration: none;
+      margin-right: 16px;
+    }
+    .site-footer a:hover { color: var(--text); }
 
     .post-title {
       font-size: 22px;
@@ -212,7 +237,9 @@
 <script>document.querySelector(".toggle").textContent=document.documentElement.dataset.theme==="dark"?"☀ light":"● dark";</script>
 
 <div class="wrap">
-  <a class="back" href="../index.html">← Nishant Modi</a>
+  <p class="breadcrumb">
+    <a href="../index.html">Nishant Modi</a><span class="breadcrumb-sep">/</span><a href="../writing.html">writing</a><span class="breadcrumb-sep">/</span><span class="breadcrumb-current">close your loops</span>
+  </p>
 
   <h1 class="post-title">Close your loops</h1>
   <p class="post-subtitle">prioritizing presence allows you to stay ambitious and become a high-achiever.</p>
@@ -249,6 +276,14 @@
     <p>Striving for excellence in each of your separate streams of thoughts can take a toll on your brain's firing power. This can lead to overstimulation and, in turn, overthinking. This results in not being present in the current moment. Too many open loops == too much brainpower. Close your open loops, so that you can actually be present in, and enjoy, the current moment.</p>
 
   </div>
+
+  <footer class="site-footer">
+    <a href="mailto:n26modi@uwaterloo.ca">Email</a>
+    <a href="https://www.linkedin.com/in/n26modi" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/n26modi" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://x.com/moneymodii" target="_blank" rel="noopener">X</a>
+  </footer>
+
 </div>
 
 <script>

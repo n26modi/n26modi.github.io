@@ -88,14 +88,39 @@
       padding: 52px 24px 80px;
     }
 
-    .back {
-      display: inline-block;
-      font-size: 13px;
-      color: var(--secondary);
-      text-decoration: none;
+    .breadcrumb {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
       margin-bottom: 40px;
     }
-    .back:hover { color: var(--text); }
+    .breadcrumb a {
+      color: var(--text);
+      text-decoration: none;
+    }
+    .breadcrumb a:hover { opacity: 0.6; }
+    .breadcrumb-sep {
+      color: var(--secondary);
+      font-weight: 400;
+      margin: 0 4px;
+    }
+    .breadcrumb-current {
+      color: var(--secondary);
+      font-weight: 400;
+    }
+
+    .site-footer {
+      margin-top: 56px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .site-footer a {
+      color: var(--secondary);
+      text-decoration: none;
+      margin-right: 16px;
+    }
+    .site-footer a:hover { color: var(--text); }
 
     .post-title {
       font-size: 22px;
@@ -153,17 +178,71 @@
     }
     .post-body li { margin-bottom: 6px; }
 
-    .post-body img {
+    .post-cover {
       display: block;
       width: 100%;
       border-radius: 6px;
+      margin-bottom: 28px;
+    }
+    .post-body img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 2 / 1;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 6px;
       margin-bottom: 20px;
     }
+    .toc {
+      position: fixed;
+      top: 52px;
+      left: max(24px, calc(50% - 320px - 200px));
+      width: 160px;
+      z-index: 1;
+      display: none;
+    }
+    @media (min-width: 1100px) { .toc { display: block; } }
+
+    .toc-label {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .toc-list li { margin-bottom: 10px; }
+
+    .toc-list a {
+      font-size: 13px;
+      color: var(--secondary);
+      text-decoration: none;
+      line-height: 1.4;
+      display: block;
+      transition: color 0.15s;
+    }
+    .toc-list a:hover { color: var(--text); }
+    .toc-list a.active { color: var(--text); }
   </style>
 </head>
 <body>
 
 <img id="peaks-bg" src="../assets/peaks-bg.png" alt="">
+
+<nav class="toc">
+  <div class="toc-label">contents</div>
+  <ul class="toc-list">
+    <li><a href="#expression">expression</a></li>
+    <li><a href="#why-i-love-movies">why i love movies</a></li>
+    <li><a href="#good-will-hunting">good will hunting</a></li>
+    <li><a href="#let-it-in">let it in</a></li>
+  </ul>
+</nav>
 
 <button class="toggle" onclick="
   const t = document.documentElement;
@@ -174,25 +253,43 @@
 <script>document.querySelector(".toggle").textContent=document.documentElement.dataset.theme==="dark"?"☀ light":"● dark";</script>
 
 <div class="wrap">
-  <a class="back" href="../index.html">← Nishant Modi</a>
+  <p class="breadcrumb">
+    <a href="../index.html">Nishant Modi</a><span class="breadcrumb-sep">/</span><a href="../writing.html">writing</a><span class="breadcrumb-sep">/</span><span class="breadcrumb-current">expression, art, movies</span>
+  </p>
 
   <h1 class="post-title">expression, art, movies</h1>
   <p class="post-subtitle">why I love movies.</p>
   <p class="post-meta">Nishant Modi &middot; Dec 2026 &middot; 2 min read &middot; <a href="https://x.com/moneymodii/status/2136102028107485361?s=20" target="_blank" rel="noopener">X</a></p>
 
+  <img class="post-cover" src="../assets/dune.jpg" alt="Sandworms rising from the desert in Dune Part Two" />
+
   <hr style="border: none; border-top: 1px solid var(--border); margin: 24px 0 36px;" />
 
   <div class="post-body">
 
+    <h2 id="expression">Expression</h2>
+
     <p>Humans are made to be expressive. We feel so much, but we are bad at saying it. So we'll put it into things like music, movies, writing, or whatever else we're passionate abt. These creative outlets are the best way we have of showing what's actually going on inside.</p>
+
+    <hr />
+
+    <h2 id="why-i-love-movies">Why I love movies</h2>
 
     <p>I've liked watching movies for years, but only recently started to think about why. For a few hours, I see the world through someone else's perception. We don't always realize this, but a 2-min scene takes weeks of planning and execution. Key aspects like lighting, framing, cuts, actor performance, soundtrack, are each the result of a certain person's <strong>most</strong> focused work. It's their best work, and an artistic <strong>expression</strong> of their creativity. When all of these greatly talented people come together with a common goal, we witness the cohesive mastery of each individual's form of art.</p>
 
     <p>I find myself appreciating this more and more. Weeks before The Odyssey came out, I was excited to read about and watch videos on Greek mythology. After watching Dune Part Two, I kept watching reaction videos and compared how the books differ from the movies.</p>
 
+    <hr />
+
+    <h2 id="good-will-hunting">Good Will Hunting</h2>
+
     <p>I rewatched Good Will Hunting last night, and its beauty is what inspired me to write this. At first, the movie shows you all of Will's strengths. He's a genius, funny, and seems very happy with his life. But you start to realize that he's actually hiding behind these strengths, which make them more like weaknesses. He's scared of being seen as vulnerable, which is relatable. The way Sean breaks that, slowly, is so poetic to see. He just opens up first, and allows Will to notice the beauty of being open and vulnerable.</p>
 
     <p>I think that's what art does. Someone opens up first, and you <strong>decide</strong> if you let it in.</p>
+
+    <hr />
+
+    <h2 id="let-it-in">Let it in</h2>
 
     <p>I think getting fully enveloped in someone else's work says a lot abt a person. It takes emotional depth to not only put your guard down and let something hit you, but also <strong>admit</strong> and talk about how it impacted your emotions. Because we are so focused on being portrayed a certain way, this is actually very hard.</p>
 
@@ -203,7 +300,29 @@
     <p>Find your thing and make stuff. And when someone else's work hits you, be expressive of it. Let it in.</p>
 
   </div>
+
+  <footer class="site-footer">
+    <a href="mailto:n26modi@uwaterloo.ca">Email</a>
+    <a href="https://www.linkedin.com/in/n26modi" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/n26modi" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://x.com/moneymodii" target="_blank" rel="noopener">X</a>
+  </footer>
+
 </div>
+
+<script>
+(function() {
+  const links = document.querySelectorAll('.toc-list a');
+  const headings = Array.from(links).map(a => document.querySelector(a.getAttribute('href')));
+  function onScroll() {
+    let active = 0;
+    headings.forEach((h, i) => { if (h && h.getBoundingClientRect().top <= 120) active = i; });
+    links.forEach((a, i) => a.classList.toggle('active', i === active));
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
 
 </body>
 </html>

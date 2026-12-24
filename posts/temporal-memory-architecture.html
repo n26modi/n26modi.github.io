@@ -88,14 +88,39 @@
       padding: 52px 24px 80px;
     }
 
-    .back {
-      display: inline-block;
-      font-size: 13px;
-      color: var(--secondary);
-      text-decoration: none;
+    .breadcrumb {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
       margin-bottom: 40px;
     }
-    .back:hover { color: var(--text); }
+    .breadcrumb a {
+      color: var(--text);
+      text-decoration: none;
+    }
+    .breadcrumb a:hover { opacity: 0.6; }
+    .breadcrumb-sep {
+      color: var(--secondary);
+      font-weight: 400;
+      margin: 0 4px;
+    }
+    .breadcrumb-current {
+      color: var(--secondary);
+      font-weight: 400;
+    }
+
+    .site-footer {
+      margin-top: 56px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .site-footer a {
+      color: var(--secondary);
+      text-decoration: none;
+      margin-right: 16px;
+    }
+    .site-footer a:hover { color: var(--text); }
 
     .post-title {
       font-size: 22px;
@@ -288,7 +313,9 @@
 <script>document.querySelector(".toggle").textContent=document.documentElement.dataset.theme==="dark"?"☀ light":"● dark";</script>
 
 <div class="wrap">
-  <a class="back" href="../index.html">← Nishant Modi</a>
+  <p class="breadcrumb">
+    <a href="../index.html">Nishant Modi</a><span class="breadcrumb-sep">/</span><a href="../research.html">research</a><span class="breadcrumb-sep">/</span><span class="breadcrumb-current">temporal memory architecture</span>
+  </p>
 
   <h1 class="post-title">Temporal Memory Architecture in Multi-Agent Loops</h1>
   <p class="post-subtitle">Benchmarking RAG vs Temporal Graphs for Agent Loops</p>
@@ -482,6 +509,14 @@
     <p>Code: <a href="https://github.com/n26modi/multi-agent-memory-eval" target="_blank" rel="noopener">github.com/n26modi/multi-agent-memory-eval</a></p>
 
   </div>
+
+  <footer class="site-footer">
+    <a href="mailto:n26modi@uwaterloo.ca">Email</a>
+    <a href="https://www.linkedin.com/in/n26modi" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/n26modi" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://x.com/moneymodii" target="_blank" rel="noopener">X</a>
+  </footer>
+
 </div>
 
 <script>
